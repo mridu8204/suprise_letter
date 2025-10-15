@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surprise for Baby Girl 💖</title>
+  <style>
+    :root{
+      --bg1: #eaf6ff; /* ice blue */
+      --bg2: #fff0f6; /* baby pink */
+      --accent: #6fb3ff; /* blue */
+      --accent-2: #ff7fbf; /* pink accent */
+      --text-dark: #102033;
+      --muted: #475569;
+      --card: rgba(255,255,255,0.8);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(120deg,var(--bg1),var(--bg2));color:var(--text-dark)}
+    .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:100%;max-width:820px;background:var(--card);border-radius:18px;box-shadow:0 12px 40px rgba(16,32,51,0.12);padding:36px}
+    .hero{display:flex;gap:28px;align-items:center}
+    .badge{width:120px;height:120px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;flex-shrink:0}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:8px 0 18px;color:var(--muted)}
+    .btn{appearance:none;border:0;padding:12px 18px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#4aa0ff);color:white;box-shadow:0 8px 22px rgba(79,144,255,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(16,32,51,0.06);color:var(--text-dark)}
+    .letter{line-height:1.7;font-size:17px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.92);color:var(--text-dark);box-shadow:0 8px 30px rgba(16,32,51,0.06)}
+    .letter p{margin:12px 0}
+    .page{display:none;opacity:0;transform:translateY(8px);transition:all 420ms cubic-bezier(.2,.9,.2,1)}
+    .page.active{display:block;opacity:1;transform:none}
+    @media (max-width:600px){.hero{flex-direction:column;text-align:center}.badge{width:96px;height:96px;font-size:34px}}
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="card">
+      <div id="landing" class="page active" aria-hidden="false">
+        <div class="hero">
+          <div class="badge">❤</div>
+          <div>
+            <h1>Hello, baby girll — there is a surprise for you 🎁</h1>
+            <p class="lead">A little note I wrote just for you. Click the button below whenever you're ready to open it.</p>
+            <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn-primary" id="openLetter">Open Letter</button>
+              <button class="btn btn-ghost" id="saveBtn">Save as TXT</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;color:var(--muted);font-size:13px">Tip: press <strong>O</strong> to open the letter quickly.</div>
+      </div>
+      <div id="letterPage" class="page" aria-hidden="true">
+        <h1 style="margin-top:0">For my baby girl ❤</h1>
+        <div class="letter" id="letterContent"></div>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;align-items:center">
+          <button class="btn btn-ghost" id="backBtn">Back</button>
+          <button class="btn btn-primary" id="downloadBtn">Download Letter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const landing = document.getElementById('landing');
+    const letterPage = document.getElementById('letterPage');
+    const openLetter = document.getElementById('openLetter');
+    const backBtn = document.getElementById('backBtn');
+    const letterContent = document.getElementById('letterContent');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const letterText = `Hello, baby girl ❤\n\nI’ve been wanting to tell you this for the past few days… It feels like it’s been so long since we met or even had a proper conversation. Some days we don’t text each other, and sometimes I don’t call or message like I used to.\n\nBut you know what? Whenever I talk to you, even after weeks or months, I genuinely feel so happy, baby girl. Seriously, you’re something special — I can’t even express it properly. You’ve always felt so close to my heart, no matter what. There may be many people around, but your aura and vibe are truly unique.\nWhenever I see your videos or our pictures together, I instantly feel positive. You’re such a bright, positive person, baby girl. And you know what? Every time we talk over the phone, it gives me this fresh, warm feeling — something new and so good.\n\nI know we haven’t talked much lately, but even in those few moments, you’ve made me feel refreshed and happy. I always wanted to tell you this — keep smiling, baby girl. You’re always special to me, no matter what.\nIt’s true — no one can ever replace you. I can proudly say I have one and only baby girl… and that’s you ❤\n\nThank you baby girll for being such a special person ❤`;
+    function show(target){
+      [landing, letterPage].forEach(el=>{el.classList.remove('active');el.setAttribute('aria-hidden','true')});
+      target.classList.add('active');
+      target.setAttribute('aria-hidden','false');
+      if(target===letterPage) history.replaceState(null,'','?view=letter'); else history.replaceState(null,'',' ');
+    }
+    function renderLetter(){
+      letterContent.innerHTML = '';
+      letterText.split('\n\n').forEach(par=>{
+        const p = document.createElement('p'); p.textContent = par; letterContent.appendChild(p);
+      });
+    }
+    openLetter.addEventListener('click', ()=>{ renderLetter(); show(letterPage); });
+    backBtn.addEventListener('click', ()=> show(landing));
+    document.addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='o') openLetter.click(); if(e.key.toLowerCase()==='b') backBtn.click(); });
+    function downloadFile(filename, text){
+      const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+    downloadBtn.addEventListener('click', ()=> downloadFile('letter-for-baby-girl.txt', letterText));
+    saveBtn.addEventListener('click', ()=> downloadFile('surprise-note.txt', 'Hello baby girll — there is a surprise for you!\n\nOpen the letter to read more.'));
+    if(location.search.includes('view=letter')){ renderLetter(); show(letterPage); }
+  </script>
+</body>
+</html>
